@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Flour
+  - Cake Mix
   layers:
   - Default
   - TransparentFX
