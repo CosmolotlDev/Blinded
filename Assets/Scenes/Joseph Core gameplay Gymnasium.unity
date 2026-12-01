@@ -3016,7 +3016,6 @@ GameObject:
   - component: {fileID: 778247373}
   - component: {fileID: 778247372}
   - component: {fileID: 778247377}
-  - component: {fileID: 778247379}
   - component: {fileID: 778247378}
   m_Layer: 2
   m_Name: CollectionGame
@@ -3043,6 +3042,18 @@ MonoBehaviour:
       - m_Target: {fileID: 778247377}
         m_TargetAssemblyTypeName: TagsInZone, Assembly-CSharp
         m_MethodName: UpdateCount
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 778247378}
+        m_TargetAssemblyTypeName: GatherGame, Assembly-CSharp
+        m_MethodName: CheckIfWin
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3192,6 +3203,7 @@ MonoBehaviour:
   allowed:
   - Flour
   - Cake Mix
+  itemCount: []
 --- !u!114 &778247378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3201,37 +3213,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 778247371}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ff5ec4fc433a66841a065de64708edf5, type: 3}
+  m_Script: {fileID: 11500000, guid: 954e3d40b48efb946a0c0de6629b60a2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Minigame
---- !u!114 &778247379
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 778247371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5eb2bf248ad1da842a1db4297e58b6dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MonoEvents
-  onStart:
+  m_EditorClassIdentifier: Assembly-CSharp::GatherGame
+  goal: {fileID: 11400000, guid: a55294e2cdfd67744947e6291db3f1c9, type: 2}
+  timer: {fileID: 0}
+  tagsInZone: {fileID: 778247377}
+  onWin:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1720788572}
-        m_TargetAssemblyTypeName: MinigameHandler, Assembly-CSharp
-        m_MethodName: StartMinigame
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: Minigame, Assembly-CSharp
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onAwake:
+      m_Calls: []
+  onLoose:
+    m_PersistentCalls:
+      m_Calls: []
+  onStartGame:
+    m_PersistentCalls:
+      m_Calls: []
+  onEndGame:
     m_PersistentCalls:
       m_Calls: []
 --- !u!43 &788522523
@@ -7285,6 +7282,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1720788571}
+  - component: {fileID: 1720788573}
   - component: {fileID: 1720788572}
   m_Layer: 0
   m_Name: Minigame Handler
@@ -7317,9 +7315,40 @@ MonoBehaviour:
   m_GameObject: {fileID: 1720788570}
   m_Enabled: 1
   m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5eb2bf248ad1da842a1db4297e58b6dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonoEvents
+  onStart:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1720788573}
+        m_TargetAssemblyTypeName: MinigameHandler, Assembly-CSharp
+        m_MethodName: StartMinigame
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 778247378}
+          m_ObjectArgumentAssemblyTypeName: Minigame, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onAwake:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1720788573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720788570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a6a81e59feafd34a951a13463712f2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinigameHandler
+  currentGame: {fileID: 0}
 --- !u!1 &1781331353
 GameObject:
   m_ObjectHideFlags: 0

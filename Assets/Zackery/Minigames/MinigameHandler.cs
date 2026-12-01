@@ -3,15 +3,18 @@ using UnityEngine;
 public class MinigameHandler : MonoBehaviour
 {
     
-    private Minigame activeMinigame;
-    
+    public Minigame currentGame;
+
     public void StartMinigame(Minigame minigame)
     {
-        if (activeMinigame != null) return; // game already active
+        if (currentGame) return;
+        currentGame = minigame;
+        currentGame.StartGame();
+    }
 
-        activeMinigame = minigame;
-        minigame.StartGame();
-
+    public void EndMinigame()
+    {
+        
     }
 
 }
