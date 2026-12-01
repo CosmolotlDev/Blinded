@@ -9,14 +9,17 @@ public class MinigameHandler : MonoBehaviour
     public void StartMinigame(Minigame minigame)
     {
         if (currentGame) return;
-        currentGame.StartGame();
+        minigame.StartGame();
         currentGame = minigame;
     }
 
     public void EndMinigame()
     {
         if (!currentGame) return;
-        currentGame.EndGame();
+        if (currentGame.isActive)
+        {
+            currentGame.EndGame();
+        }
         currentGame = null;
     }
 
